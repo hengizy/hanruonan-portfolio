@@ -1,0 +1,16 @@
+{
+  "name": "zheng-yi-portfolio",
+  "version": "1.0.0",
+  "description": "郑毅 · 个人作品集网站",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "zheng-yi",
+    "marketing"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>郑毅 · 个人作品集</title>
+<style>
+:root{--bg:#FAF9F7;--bg-alt:#F3F0EB;--bg-card:#FFF;--text:#2C2C2C;--text-light:#7A7A7A;--text-muted:#A8A8A8;--primary:#5B7B8A;--primary-light:#8BAABA;--primary-dark:#3D5A68;--accent:#C9B99A;--accent-light:#E5DDCD;--border:#EDE9E2;--shadow:0 2px 20px rgba(0,0,0,0.04);--shadow-hover:0 8px 40px rgba(0,0,0,0.08);--radius:16px;--radius-sm:10px;--max-w:1100px;--transition:0.4s cubic-bezier(0.25,0.46,0.45,0.94)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-weight:600;line-height:1.3}
+h1{font-size:clamp(2.2rem,5vw,3.2rem);letter-spacing:-0.02em}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);letter-spacing:-0.01em}
+h3{font-size:1.2rem}
+p{color:var(--text-light)}
+a{color:var(--primary);text-decoration:none;transition:color 0.3s}
+a:hover{color:var(--primary-dark)}
+.section-label{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin-bottom:.8rem;padding-left:2rem;position:relative}
+.section-label::before{content:'';position:absolute;left:0;top:50%;width:1.2rem;height:2px;background:var(--accent);transform:translateY(-50%)}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 1.5rem}
+section{padding:5rem 0}
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 0;transition:all var(--transition)}
+header.scrolled{background:rgba(250,249,247,.92);backdrop-filter:blur(12px);box-shadow:0 1px 30px rgba(0,0,0,.04);padding:.6rem 0}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:var(--max-w);margin:0 auto;padding:0 1.5rem}
+.nav-logo{font-weight:600;font-size:1.1rem;color:var(--text)}
+.nav-logo span{color:var(--primary)}
+nav ul{display:flex;gap:.25rem;list-style:none}
+nav a{padding:.4rem 1rem;font-size:.88rem;color:var(--text-light);border-radius:100px;transition:all var(--transition)}
+nav a:hover{background:var(--bg-alt);color:var(--text)}
+.nav-toggle{display:none;background:0 0;border:none;cursor:pointer;padding:.25rem;color:var(--text)}
+.nav-toggle svg{width:24px;height:24px;display:block}
+.hero{min-height:100vh;display:flex;align-items:center;padding:0;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:60vw;height:60vw;max-width:700px;max-height:700px;background:radial-gradient(circle,rgba(91,123,138,.06) 0,transparent 70%);border-radius:50%;pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:40vw;height:40vw;max-width:500px;max-height:500px;background:radial-gradient(circle,rgba(201,185,154,.08) 0,transparent 70%);border-radius:50%;pointer-events:none}
+.hero-content{position:relative;z-index:2;width:100%}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+.hero-text .greeting{font-size:1rem;color:var(--primary);font-weight:500;margin-bottom:.5rem}
+.hero-text h1{margin-bottom:.6rem}
+.hero-text .subtitle{font-size:1.15rem;color:var(--text-light);font-weight:400;margin-bottom:1.5rem}
+.hero-text .tagline{font-size:.95rem;color:var(--text-muted);max-width:480px;line-height:1.8;margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.6rem;border-radius:100px;font-size:.9rem;font-weight:500;border:none;cursor:pointer;transition:all var(--transition);font-family:inherit}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);color:#fff;transform:translateY(-2px);box-shadow:0 6px 20px rgba(91,123,138,.25)}
+.btn-outline{background:0 0;color:var(--text);border:1.5px solid var(--border)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+.hero-avatar{width:180px;height:180px;border-radius:50%;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;border:3px solid var(--accent-light)}
+.hero-avatar .initial{font-size:4rem;font-weight:300;color:var(--primary-light);letter-spacing:.05em}
+.hero-avatar .status-dot{position:absolute;bottom:12px;right:12px;width:14px;height:14px;background:#7EB87E;border:2.5px solid var(--bg);border-radius:50%}
+.hero-stats{display:flex;gap:2.5rem;margin-top:1rem}
+.hero-stat-item{text-align:center}
+.hero-stat-item .num{font-size:1.5rem;font-weight:600;color:var(--primary)}
+.hero-stat-item .label{font-size:.78rem;color:var(--text-muted)}
+#about{background:var(--bg-alt)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2rem}
+.about-text p{margin-bottom:1rem;font-size:.95rem}
+.info-row{display:flex;padding:.8rem 0;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.info-row .key{width:100px;font-size:.85rem;font-weight:500;color:var(--text);flex-shrink:0}
+.info-row .value{font-size:.88rem;color:var(--text-light)}
+.info-row .value.highlight{color:var(--primary);font-weight:500}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.project-card{background:var(--bg-card);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);transition:all var(--transition);position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));opacity:0;transition:opacity var(--transition)}
+.project-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px);border-color:transparent}
+.project-card:hover::before{opacity:1}
+.project-card.featured{grid-column:1/-1}
+.project-card .tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.05em;color:var(--primary);background:rgba(91,123,138,.08);padding:.2rem .7rem;border-radius:100px;margin-bottom:.8rem}
+.project-card h3{margin-bottom:.6rem}
+.project-card .meta{font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem}
+.project-card p{font-size:.9rem;margin-bottom:1.2rem}
+.project-card ul{font-size:.88rem;color:var(--text-light);margin-bottom:1rem;padding-left:1.2rem;list-style:disc}
+.project-results{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.result-item{text-align:center;min-width:80px}
+.result-item .result-num{font-size:1.4rem;font-weight:700;color:var(--primary-dark);line-height:1.2}
+.result-item .result-label{font-size:.72rem;color:var(--text-muted)}
+.skills-used{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
+.skills-used span{font-size:.72rem;padding:.2rem .6rem;background:var(--bg);border-radius:100px;color:var(--text-light)}
+#skills{background:var(--bg-alt)}
+.skills-container{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:2.5rem}
+.skill-group h3{font-size:.95rem;font-weight:600;margin-bottom:1.2rem;color:var(--text)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.6rem}
+.skill-tag{display:inline-flex;align-items:center;gap:.3rem;font-size:.85rem;padding:.5rem 1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:100px;color:var(--text);transition:all var(--transition)}
+.skill-tag:hover{border-color:var(--primary-light);background:rgba(91,123,138,.05);transform:translateY(-2px)}
+.skill-tag.highlight{background:rgba(91,123,138,.08);border-color:var(--primary-light);color:var(--primary-dark)}
+.skill-bar-item{margin-bottom:1rem}
+.skill-bar-header{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem}
+.skill-bar-header .name{color:var(--text);font-weight:500}
+.skill-bar-header .pct{color:var(--text-muted)}
+.skill-bar-track{height:4px;background:var(--border);border-radius:4px;overflow:hidden}
+.skill-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--primary),var(--primary-light));width:0;transition:width 1s ease}
+.contact-content{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem}
+.contact-text p{margin-bottom:1.5rem;font-size:.95rem}
+.contact-methods{display:grid;gap:1rem}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);transition:all var(--transition)}
+.contact-item:hover{border-color:var(--primary-light);box-shadow:var(--shadow)}
+.contact-item .icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--bg-alt);border-radius:50%;font-size:1.1rem;flex-shrink:0}
+.contact-item .detail .label{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.contact-item .detail .value{font-size:.9rem;color:var(--text)}
+.contact-form{background:var(--bg-card);padding:2rem;border-radius:var(--radius);border:1px solid var(--border)}
+.contact-form h3{margin-bottom:.5rem}
+.contact-form p.form-sub{font-size:.85rem;color:var(--text-muted);margin-bottom:1.5rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:.82rem;font-weight:500;color:var(--text);margin-bottom:.3rem}
+.form-group input,.form-group textarea{width:100%;padding:.7rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:.9rem;font-family:inherit;background:var(--bg);color:var(--text);transition:border-color var(--transition);outline:0}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--primary-light)}
+.form-group textarea{resize:vertical;min-height:100px}
+footer{border-top:1px solid var(--border);padding:2rem 0;text-align:center}
+footer p{font-size:.82rem;color:var(--text-muted)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+@media(max-width:768px){section{padding:3.5rem 0}.hero{min-height:auto;padding:7rem 0 3rem}.hero-grid{grid-template-columns:1fr;text-align:center;gap:2rem}.hero-text .tagline{max-width:100%;margin:0 auto}.hero-actions{justify-content:center}.hero-avatar{margin:0 auto;width:140px;height:140px}.hero-avatar .initial{font-size:3rem}.hero-stats{justify-content:center;gap:1.5rem}.hero-stat-item .num{font-size:1.2rem}.about-grid{grid-template-columns:1fr;gap:2rem}.projects-grid{grid-template-columns:1fr}.skills-container{grid-template-columns:1fr;gap:2rem}.contact-content{grid-template-columns:1fr;gap:2rem}.contact-form{order:-1}nav ul{display:none;position:absolute;top:100%;left:1.5rem;right:1.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.5rem;flex-direction:column;gap:.25rem;box-shadow:var(--shadow-hover)}nav ul.open{display:flex}nav a{display:block;padding:.7rem 1rem}.nav-toggle{display:block}}
+@media(max-width:480px){.container{padding:0 1.2rem}.project-card{padding:1.5rem}.project-results{gap:.8rem}.result-item{min-width:60px}.result-item .result-num{font-size:1.1rem}.contact-item{padding:.8rem 1rem}.contact-form{padding:1.5rem}}
+</style>
+</head>
+<body>
+
+<header id="header">
+<div class="nav-inner">
+<div class="nav-logo"><span>Z</span>heng Yi</div>
+<button class="nav-toggle" id="navToggle" aria-label="菜单">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+<line x1="3" y1="7" x2="21" y2="7"/>
+<line x1="3" y1="12" x2="21" y2="12"/>
+<line x1="3" y1="17" x2="21" y2="17"/>
+</svg>
+</button>
+<nav>
+<ul id="navMenu">
+<li><a href="#about">关于</a></li>
+<li><a href="#projects">作品</a></li>
+<li><a href="#skills">技能</a></li>
+<li><a href="#contact">联系</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container hero-content">
+<div class="hero-grid">
+<div class="hero-text">
+<p class="greeting reveal">你好，我是</p>
+<h1 class="reveal reveal-delay-1">郑毅</h1>
+<p class="subtitle reveal reveal-delay-2">小红书方向 · 策划执行 · AI赋能营销</p>
+<p class="tagline reveal reveal-delay-3">市场营销本科，具备小红书种草投放全链路运营经验。擅长用数据驱动内容策略，乐于探索AI工具在营销场景中的落地应用。</p>
+<div class="hero-actions reveal reveal-delay-4">
+<a href="#projects" class="btn btn-primary">查看作品</a>
+<a href="#contact" class="btn btn-outline">联系我</a>
+</div>
+<div class="hero-stats reveal reveal-delay-4" style="margin-top:2rem">
+<div class="hero-stat-item"><div class="num">2+</div><div class="label">服务品牌</div></div>
+<div class="hero-stat-item"><div class="num">500+</div><div class="label">监控笔记</div></div>
+<div class="hero-stat-item"><div class="num">90+</div><div class="label">舆情零事故</div></div>
+</div>
+</div>
+<div class="hero-avatar reveal reveal-delay-2">
+<span class="initial">Z Y</span>
+<span class="status-dot"></span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<p class="section-label reveal">About</p>
+<h2 class="reveal">关于我</h2>
+<div class="about-grid">
+<div class="about-text reveal">
+<p>我是郑毅，郑州航空工业管理学院市场营销专业本科毕业生（2025届），专业成绩 GPA 2.9/4（专业前5%）。</p>
+<p>在杭州灵感时代数字科技有限公司实习期间，我深度参与了苹果、联想品牌的小红书种草投放项目，负责评论区全链路运营，包括内容舆情风控、流量转化承接和效果复盘协同。这段经历让我深刻理解了「素材 评论 转化」的营销闭环。</p>
+<p>此外，我熟练运用各类 AI 工具（ChatGPT、Midjourney、AI视频工具等）赋能营销工作流，从内容创作、数据分析到策略洞察，持续探索用AI提升营销效率的可能性。</p>
+</div>
+<div class="about-info reveal reveal-delay-1">
+<div class="info-row"><span class="key">姓名</span><span class="value">郑毅</span></div>
+<div class="info-row"><span class="key">出生年月</span><span class="value">2004.10</span></div>
+<div class="info-row"><span class="key">现居</span><span class="value">杭州市</span></div>
+<div class="info-row"><span class="key">学历</span><span class="value">本科市场营销</span></div>
+<div class="info-row"><span class="key">学校</span><span class="value">郑州航空工业管理学院</span></div>
+<div class="info-row"><span class="key">证书</span><span class="value">CET-4 计算机二级</span></div>
+<div class="info-row"><span class="key">求职意向</span><span class="value highlight">小红书方向策划、执行</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+<p class="section-label reveal">Portfolio</p>
+<h2 class="reveal">核心作品</h2>
+<div class="projects-grid">
+
+<div class="project-card featured reveal">
+<span class="tag">实习项目</span>
+<h3>苹果 &amp; 联想 · 小红书种草舆情管理</h3>
+<p class="meta">灵感时代数字科技有限公司2025.10 2026.01</p>
+<p>负责两大品牌在小红书平台的种草投放评论区全链路运营，从舆情风控、流量转化到数据复盘，保障投放效果与品牌舆论安全。</p>
+<ul>
+<li>每日全量巡检合作达人投放笔记评论区，高效处置竞品恶意引导、负面黑评、引流广告等高发风险内容</li>
+<li>围绕品牌核心卖点与目标人群画像，策划贴合真实用户语境的正向评论，强化产品心智</li>
+<li>每日统计评论运维数据，沉淀用户真实反馈，反向输出内容优化建议</li>
+</ul>
+<div class="project-results">
+<div class="result-item"><div class="result-num">2</div><div class="result-label">服务品牌</div></div>
+<div class="result-item"><div class="result-num">500+</div><div class="result-label">监控笔记</div></div>
+<div class="result-item"><div class="result-num">2000+</div><div class="result-label">处置风险评论</div></div>
+<div class="result-item"><div class="result-num">100%</div><div class="result-label">风险处置率</div></div>
+<div class="result-item"><div class="result-num">30+</div><div class="result-label">优化建议输出</div></div>
+</div>
+<div class="skills-used">
+<span>舆情管理</span><span>小红书生态</span><span>数据分析</span><span>AI辅助运营</span>
+</div>
+</div>
+
+<div class="project-card reveal reveal-delay-1">
+<span class="tag">自主项目</span>
+<h3>AI 赋能营销工作流实战</h3>
+<p class="meta">持续探索2024 至今</p>
+<p>系统探索 AI 工具在营销全链路的应用，从内容生成、数据分析到策略洞察，构建高效营销工作流。</p>
+<ul>
+<li>使用 ChatGPT / Claude 辅助内容创作、评论话术生成与竞品分析</li>
+<li>借助 AI 工具进行评论情感分析，快速识别舆情风险</li>
+<li>用 AI 数据工具自动化日报/周报生成，提升复盘效率</li>
+</ul>
+<div class="project-results">
+<div class="result-item"><div class="result-num">60%</div><div class="result-label">内容产出效率提升</div></div>
+<div class="result-item"><div class="result-num">10+</div><div class="result-label">AI工具熟练使用</div></div>
+</div>
+<div class="skills-used">
+<span>ChatGPT</span><span>AI内容创作</span><span>数据自动化</span>
+</div>
+</div>
+
+<div class="project-card reveal reveal-delay-2">
+<span class="tag">校园经历</span>
+<h3>市场营销沙盘模拟实训</h3>
+<p class="meta">课程实践2025.04 2025.06 组长</p>
+<p>作为5人小组市场专员参与企业运营模拟对抗，负责竞品监测与消费者偏好数据整理，结合理论设计促销方案。</p>
+<ul>
+<li>使用 Excel 数据透视表分析库存周转率，优化分工流程</li>
+<li>应对模拟市场突发情境，及时建议调整产品策略，避免虚拟亏损</li>
+</ul>
+<div class="project-results">
+<div class="result-item"><div class="result-num">80%</div><div class="result-label">报告效率提升</div></div>
+<div class="result-item"><div class="result-num">前茅</div><div class="result-label">小组毛利额排名</div></div>
+<div class="result-item"><div class="result-num">2nd</div><div class="result-label">协作评价</div></div>
+</div>
+<div class="skills-used">
+<span>Excel分析</span><span>团队协作</span><span>策略执行</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+<p class="section-label reveal">Skills</p>
+<h2 class="reveal">专业技能</h2>
+<div class="skills-container">
+<div class="reveal">
+<div class="skill-group">
+<h3>核心能力</h3>
+<div class="skill-tags">
+<span class="skill-tag">小红书种草运营</span>
+<span class="skill-tag">舆情风控管理</span>
+<span class="skill-tag">内容策略策划</span>
+<span class="skill-tag">数据分析复盘</span>
+<span class="skill-tag">跨团队协作</span>
+</div>
+</div>
+<div class="skill-group" style="margin-top:2rem">
+<h3>工具掌握</h3>
+<div class="skill-tags">
+<span class="skill-tag highlight">ChatGPT/Claude</span>
+<span class="skill-tag highlight">Midjourney/即梦</span>
+<span class="skill-tag highlight">AI数据分析</span>
+<span class="skill-tag">Excel/数据透视表</span>
+<span class="skill-tag">PPT/Word</span>
+</div>
+</div>
+</div>
+<div class="reveal reveal-delay-1">
+<div class="skill-group">
+<h3>掌握程度</h3>
+<div class="skill-bar-item">
+<div class="skill-bar-header"><span class="name">小红书运营/舆情管理</span><span class="pct">90%</span></div>
+<div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+</div>
+<div class="skill-bar-item">
+<div class="skill-bar-header"><span class="name">AI 工具应用</span><span class="pct">85%</span></div>
+<div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+</div>
+<div class="skill-bar-item">
+<div class="skill-bar-header"><span class="name">Excel/数据分析</span><span class="pct">80%</span></div>
+<div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+</div>
+<div class="skill-bar-item">
+<div class="skill-bar-header"><span class="name">内容策划/文案</span><span class="pct">75%</span></div>
+<div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+</div>
+<div class="skill-bar-item">
+<div class="skill-bar-header"><span class="name">PPT/方案展示</span><span class="pct">75%</span></div>
+<div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<p class="section-label reveal">Contact</p>
+<h2 class="reveal">联系我</h2>
+<div class="contact-content">
+<div class="reveal">
+<div class="contact-text">
+<p>如果你有广告营销、内容运营或 AI 赋能营销方面的机会，欢迎随时联系我，期待与你交流！</p>
+</div>
+<div class="contact-methods">
+<div class="contact-item">
+<div class="icon">📱</div>
+<div class="detail"><div class="label">电话</div><div class="value">18605040113</div></div>
+</div>
+<div class="contact-item">
+<div class="icon">✉️</div>
+<div class="detail"><div class="label">邮箱</div><div class="value">3194752173@qq.com</div></div>
+</div>
+<div class="contact-item">
+<div class="icon">💬</div>
+<div class="detail"><div class="label">微信</div><div class="value">A0OzyO0A</div></div>
+</div>
+</div>
+</div>
+<div class="contact-form reveal reveal-delay-1">
+<h3>发送消息</h3>
+<p class="form-sub">留下你的信息，我会尽快回复</p>
+<form id="contactForm">
+<div class="form-group"><label for="name">姓名</label><input type="text" id="name" placeholder="你的名字" required></div>
+<div class="form-group"><label for="email">邮箱</label><input type="email" id="email" placeholder="your@email.com" required></div>
+<div class="form-group"><label for="message">留言</label><textarea id="message" placeholder="想对我说的话..." required></textarea></div>
+<button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">发送</button>
+</form>
+<p id="formFeedback" style="margin-top:.8rem;font-size:.85rem;color:var(--primary);display:none"></p>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p>&copy; 2026 郑毅 用心打造 v1.0 Web App</p>
+</div>
+</footer>
+
+<script>
+var header = document.getElementById('header');
+window.addEventListener('scroll', function(){ header.classList.toggle('scrolled', window.scrollY > 60); });
+var toggle = document.getElementById('navToggle');
+var menu = document.getElementById('navMenu');
+if(toggle){
+toggle.addEventListener('click', function(){ menu.classList.toggle('open'); });
+menu.querySelectorAll('a').forEach(function(l){ l.addEventListener('click', function(){ menu.classList.remove('open'); }); });
+}
+var observer = new IntersectionObserver(function(entries){
+entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+var barObserver = new IntersectionObserver(function(entries){
+entries.forEach(function(e){ if(e.isIntersecting) e.target.style.width = e.target.dataset.width + '%'; });
+}, { threshold: 0.5 });
+document.querySelectorAll('.skill-bar-fill').forEach(function(el){ barObserver.observe(el); });
+var form = document.getElementById('contactForm');
+var feedback = document.getElementById('formFeedback');
+if(form){
+form.addEventListener('submit', function(e){
+e.preventDefault();
+feedback.style.display = 'block';
+feedback.textContent = '感谢你的留言！我会尽快回复。';
+form.reset();
+setTimeout(function(){ feedback.style.display = 'none'; }, 4000);
+});
+}
+</script>
+</body>
+</html>
