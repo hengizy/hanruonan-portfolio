@@ -1,0 +1,11 @@
+{
+  "name": "han-ruo-nan-portfolio",
+  "version": "1.0.0",
+  "description": "韩若楠 · 个人作品集网站",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "license": "MIT"
+}
