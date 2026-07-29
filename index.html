@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>韩若楠 · 个人作品集</title>
 <style>
-:root{--bg:#FAF9F7;--bg-alt:#F3F0EB;--bg-card:#FFF;--text:#2C2C2C;--text-light:#7A7A7A;--text-muted:#A8A8A8;--primary:#5B7B8A;--primary-light:#8BAABA;--primary-dark:#3D5A68;--accent:#C9B99A;--accent-light:#E5DDCD;--border:#EDE9E2;--shadow:0 2px 20px rgba(0,0,0,0.04);--shadow-hover:0 8px 40px rgba(0,0,0,0.08);--radius:16px;--radius-sm:10px;--max-w:1100px;--transition:0.4s cubic-bezier(0.25,0.46,0.45,0.94)}
+:root{--bg:#FAF9F7;--bg-alt:#F3F0EB;--bg-card:#FFF;--text:#2C2C2C;--text-light:#7A7A7A;--text-muted:#A8A8A8;--primary:#5B7B8A;--primary-light:#8BAABA;--primary-dark:#3D5A68;--accent:#C9B99A;--accent-light:#E5DDCD;--coral:#D4A5A5;--coral-light:#E8C4C4;--border:#EDE9E2;--shadow:0 2px 20px rgba(0,0,0,0.04);--shadow-hover:0 8px 40px rgba(0,0,0,0.08);--radius:16px;--radius-sm:10px;--max-w:1100px;--transition:0.4s cubic-bezier(0.25,0.46,0.45,0.94)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
@@ -19,23 +19,43 @@ a:hover{color:var(--primary-dark)}
 .section-label{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin-bottom:.8rem;padding-left:2rem;position:relative}
 .section-label::before{content:'';position:absolute;left:0;top:50%;width:1.2rem;height:2px;background:var(--accent);transform:translateY(-50%)}
 .container{max-width:var(--max-w);margin:0 auto;padding:0 1.5rem}
-section{padding:5rem 0}
+section{padding:6rem 0;position:relative}
+
+/* ===== Decorative Wave Dividers ===== */
+.section-wave{position:absolute;bottom:-2px;left:0;right:0;height:60px;overflow:hidden;pointer-events:none;z-index:1}
+.section-wave svg{position:absolute;bottom:0;left:0;width:100%;height:60px}
+#about{background:var(--bg-alt);position:relative}
+#skills{background:var(--bg-alt);position:relative}
+
+/* ===== Floating Decorations ===== */
+.float-deco{position:absolute;border-radius:50%;pointer-events:none;opacity:0.4;z-index:0}
+.float-deco-1{width:300px;height:300px;background:radial-gradient(circle,rgba(201,185,154,.15) 0,transparent 70%);top:-80px;right:-80px}
+.float-deco-2{width:200px;height:200px;background:radial-gradient(circle,rgba(212,165,165,.12) 0,transparent 70%);bottom:-50px;left:-50px}
+.float-deco-3{width:150px;height:150px;background:radial-gradient(circle,rgba(91,123,138,.08) 0,transparent 70%);top:40%;left:-30px}
+.float-deco-4{width:180px;height:180px;background:radial-gradient(circle,rgba(201,185,154,.1) 0,transparent 70%);bottom:20%;right:-40px}
+
+/* ===== Header ===== */
 header{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 0;transition:all var(--transition)}
 header.scrolled{background:rgba(250,249,247,.92);backdrop-filter:blur(12px);box-shadow:0 1px 30px rgba(0,0,0,.04);padding:.6rem 0}
 .nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:var(--max-w);margin:0 auto;padding:0 1.5rem}
-.nav-logo{font-weight:600;font-size:1.1rem;color:var(--text)}
-.nav-logo span{color:var(--primary)}
+.nav-logo{font-weight:600;font-size:1.1rem;color:var(--text);display:flex;align-items:center;gap:.5rem}
+.nav-logo .logo-icon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--primary);color:#fff;border-radius:8px;font-size:.85rem;font-weight:700}
 nav ul{display:flex;gap:.25rem;list-style:none}
 nav a{padding:.4rem 1rem;font-size:.88rem;color:var(--text-light);border-radius:100px;transition:all var(--transition)}
 nav a:hover{background:var(--bg-alt);color:var(--text)}
 .nav-toggle{display:none;background:0 0;border:none;cursor:pointer;padding:.25rem;color:var(--text)}
 .nav-toggle svg{width:24px;height:24px;display:block}
+
+/* ===== Hero ===== */
 .hero{min-height:100vh;display:flex;align-items:center;padding:0;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:60vw;height:60vw;max-width:700px;max-height:700px;background:radial-gradient(circle,rgba(91,123,138,.06) 0,transparent 70%);border-radius:50%;pointer-events:none}
-.hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:40vw;height:40vw;max-width:500px;max-height:500px;background:radial-gradient(circle,rgba(201,185,154,.08) 0,transparent 70%);border-radius:50%;pointer-events:none}
+.hero .bg-dots{position:absolute;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(var(--accent-light) 1px,transparent 1px);background-size:30px 30px;opacity:0.3;pointer-events:none}
+.hero .bg-circle{position:absolute;top:-30%;right:-10%;width:60vw;height:60vw;max-width:600px;max-height:600px;border-radius:50%;background:linear-gradient(135deg,rgba(91,123,138,.06),rgba(201,185,154,.1));pointer-events:none}
+.hero .bg-circle-2{position:absolute;bottom:-20%;left:-10%;width:40vw;height:40vw;max-width:400px;max-height:400px;border-radius:50%;background:linear-gradient(135deg,rgba(212,165,165,.06),rgba(201,185,154,.08));pointer-events:none}
 .hero-content{position:relative;z-index:2;width:100%}
 .hero-grid{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
-.hero-text .greeting{font-size:1rem;color:var(--primary);font-weight:500;margin-bottom:.5rem}
+.hero-text .greeting{font-size:1rem;color:var(--primary);font-weight:500;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.hero-text .greeting .wave{display:inline-block;animation:wave 2s infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(15deg)}}
 .hero-text h1{margin-bottom:.6rem}
 .hero-text .subtitle{font-size:1.15rem;color:var(--text-light);font-weight:400;margin-bottom:1.5rem}
 .hero-text .tagline{font-size:.95rem;color:var(--text-muted);max-width:480px;line-height:1.8;margin-bottom:2rem}
@@ -45,61 +65,83 @@ nav a:hover{background:var(--bg-alt);color:var(--text)}
 .btn-primary:hover{background:var(--primary-dark);color:#fff;transform:translateY(-2px);box-shadow:0 6px 20px rgba(91,123,138,.25)}
 .btn-outline{background:0 0;color:var(--text);border:1.5px solid var(--border)}
 .btn-outline:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
-.hero-avatar{width:180px;height:180px;border-radius:50%;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;border:3px solid var(--accent-light);overflow:hidden}
-.hero-avatar .initial{font-size:4rem;font-weight:300;color:var(--primary-light);letter-spacing:.05em}
+.hero-avatar{width:180px;height:180px;border-radius:50%;background:linear-gradient(135deg,var(--bg-alt),var(--accent-light));display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;border:3px solid var(--accent-light);overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.06)}
+.hero-avatar .initial{font-size:3.5rem;font-weight:300;color:var(--primary);letter-spacing:.05em}
 .hero-avatar .status-dot{position:absolute;bottom:12px;right:12px;width:14px;height:14px;background:#7EB87E;border:2.5px solid var(--bg);border-radius:50%}
+.hero-avatar .avatar-ring{position:absolute;top:-8px;left:-8px;right:-8px;bottom:-8px;border-radius:50%;border:2px dashed var(--accent-light);animation:spin 20s linear infinite;opacity:.6}
+@keyframes spin{to{transform:rotate(360deg)}}
 .hero-stats{display:flex;gap:2.5rem;margin-top:1rem}
-.hero-stat-item{text-align:center}
-.hero-stat-item .num{font-size:1.5rem;font-weight:600;color:var(--primary)}
-.hero-stat-item .label{font-size:.78rem;color:var(--text-muted)}
-.hero-quote{margin-top:1.5rem;font-style:italic;font-size:.9rem;color:var(--text-muted);border-left:3px solid var(--accent);padding-left:1rem}
-#about{background:var(--bg-alt)}
+.hero-stat-item{text-align:center;background:rgba(255,255,255,.5);padding:.8rem 1.2rem;border-radius:12px;backdrop-filter:blur(4px);border:1px solid var(--border)}
+.hero-stat-item .num{font-size:1.5rem;font-weight:700;color:var(--primary);line-height:1.2}
+.hero-stat-item .label{font-size:.72rem;color:var(--text-muted);margin-top:.1rem}
+.hero-quote{margin-top:1.5rem;font-style:italic;font-size:.9rem;color:var(--text-muted);padding:1rem 1.5rem;background:rgba(255,255,255,.4);border-radius:12px;border-left:3px solid var(--accent);position:relative}
+.hero-quote::before{content:'\201C';font-size:2rem;color:var(--accent);position:absolute;top:-5px;left:10px;line-height:1}
+.hero-quote::after{content:'\201D';font-size:2rem;color:var(--accent);position:absolute;bottom:-15px;right:10px;line-height:1}
+
+/* ===== About ===== */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2rem}
 .about-text p{margin-bottom:1rem;font-size:.95rem}
-.info-row{display:flex;padding:.8rem 0;border-bottom:1px solid var(--border)}
+.about-text .signature{font-family:serif;font-style:italic;color:var(--primary);font-size:.9rem;margin-top:.5rem}
+.info-row{display:flex;padding:.8rem 0;border-bottom:1px solid var(--border);transition:background .3s;border-radius:4px;padding:.8rem .5rem}
+.info-row:hover{background:rgba(255,255,255,.5)}
 .info-row:last-child{border-bottom:none}
-.info-row .key{width:100px;font-size:.85rem;font-weight:500;color:var(--text);flex-shrink:0}
-.info-row .value{font-size:.88rem;color:var(--text-light)}
+.info-row .key{width:100px;font-size:.84rem;font-weight:500;color:var(--text);flex-shrink:0}
+.info-row .value{font-size:.86rem;color:var(--text-light)}
 .info-row .value.highlight{color:var(--primary);font-weight:500}
+.info-row .value .tag{display:inline-block;background:rgba(91,123,138,.1);color:var(--primary-dark);padding:.1rem .5rem;border-radius:4px;font-size:.78rem;margin:0 .15rem}
+
+/* ===== Projects ===== */
 .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
 .project-card{background:var(--bg-card);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);transition:all var(--transition);position:relative;overflow:hidden}
-.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));opacity:0;transition:opacity var(--transition)}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent),var(--coral));opacity:0;transition:opacity var(--transition)}
 .project-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px);border-color:transparent}
 .project-card:hover::before{opacity:1}
 .project-card.featured{grid-column:1/-1}
+.project-card .card-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:.8rem}
+.project-card .card-icon.blue{background:rgba(91,123,138,.1)}
+.project-card .card-icon.coral{background:rgba(212,165,165,.1)}
+.project-card .card-icon.gold{background:rgba(201,185,154,.2)}
 .project-card .tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.05em;color:var(--primary);background:rgba(91,123,138,.08);padding:.2rem .7rem;border-radius:100px;margin-bottom:.8rem}
+.project-card .tag.coral{color:var(--coral);background:rgba(212,165,165,.1)}
+.project-card .tag.gold{color:#8a7e5a;background:rgba(201,185,154,.2)}
 .project-card h3{margin-bottom:.6rem}
 .project-card .meta{font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem}
 .project-card p{font-size:.9rem;margin-bottom:1.2rem}
 .project-card ul{font-size:.88rem;color:var(--text-light);margin-bottom:1rem;padding-left:1.2rem;list-style:disc}
-.project-results{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
-.result-item{text-align:center;min-width:80px}
-.result-item .result-num{font-size:1.4rem;font-weight:700;color:var(--primary-dark);line-height:1.2}
-.result-item .result-label{font-size:.72rem;color:var(--text-muted)}
+.project-card ul li{margin-bottom:.3rem}
+.project-results{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.result-item{text-align:center;min-width:70px;padding:.4rem .6rem;border-radius:8px;background:var(--bg);flex:1}
+.result-item .result-num{font-size:1.3rem;font-weight:700;color:var(--primary-dark);line-height:1.2}
+.result-item .result-label{font-size:.7rem;color:var(--text-muted)}
 .skills-used{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
-.skills-used span{font-size:.72rem;padding:.2rem .6rem;background:var(--bg);border-radius:100px;color:var(--text-light)}
-#skills{background:var(--bg-alt)}
+.skills-used span{font-size:.7rem;padding:.25rem .7rem;background:var(--bg-alt);border-radius:100px;color:var(--text-light);border:1px solid var(--border)}
+
+/* ===== Skills ===== */
 .skills-container{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:2.5rem}
-.skill-group h3{font-size:.95rem;font-weight:600;margin-bottom:1.2rem;color:var(--text)}
+.skill-group h3{font-size:.95rem;font-weight:600;margin-bottom:1.2rem;color:var(--text);display:flex;align-items:center;gap:.5rem}
 .skill-tags{display:flex;flex-wrap:wrap;gap:.6rem}
-.skill-tag{display:inline-flex;align-items:center;gap:.3rem;font-size:.85rem;padding:.5rem 1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:100px;color:var(--text);transition:all var(--transition)}
+.skill-tag{display:inline-flex;align-items:center;gap:.3rem;font-size:.84rem;padding:.5rem 1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:100px;color:var(--text);transition:all var(--transition)}
 .skill-tag:hover{border-color:var(--primary-light);background:rgba(91,123,138,.05);transform:translateY(-2px)}
 .skill-tag.highlight{background:rgba(91,123,138,.08);border-color:var(--primary-light);color:var(--primary-dark)}
-.skill-bar-item{margin-bottom:1rem}
+.skill-bar-item{margin-bottom:1rem;padding:.4rem .6rem;border-radius:8px;transition:background .3s}
+.skill-bar-item:hover{background:rgba(255,255,255,.4)}
 .skill-bar-header{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem}
 .skill-bar-header .name{color:var(--text);font-weight:500}
 .skill-bar-header .pct{color:var(--text-muted)}
-.skill-bar-track{height:4px;background:var(--border);border-radius:4px;overflow:hidden}
-.skill-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--primary),var(--primary-light));width:0;transition:width 1s ease}
+.skill-bar-track{height:5px;background:var(--border);border-radius:5px;overflow:hidden}
+.skill-bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--primary),var(--primary-light));width:0;transition:width 1.2s ease}
+
+/* ===== Contact ===== */
 .contact-content{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem}
 .contact-text p{margin-bottom:1.5rem;font-size:.95rem}
-.contact-methods{display:grid;gap:1rem}
+.contact-methods{display:grid;gap:.8rem}
 .contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);transition:all var(--transition)}
-.contact-item:hover{border-color:var(--primary-light);box-shadow:var(--shadow)}
+.contact-item:hover{border-color:var(--primary-light);box-shadow:var(--shadow);transform:translateX(4px)}
 .contact-item .icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--bg-alt);border-radius:50%;font-size:1.1rem;flex-shrink:0}
+.contact-item .icon.circle{background:rgba(91,123,138,.1)}
 .contact-item .detail .label{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
 .contact-item .detail .value{font-size:.9rem;color:var(--text)}
-.contact-form{background:var(--bg-card);padding:2rem;border-radius:var(--radius);border:1px solid var(--border)}
+.contact-form{background:var(--bg-card);padding:2rem 1.8rem;border-radius:var(--radius);border:1px solid var(--border)}
 .contact-form h3{margin-bottom:.5rem}
 .contact-form p.form-sub{font-size:.85rem;color:var(--text-muted);margin-bottom:1.5rem}
 .form-group{margin-bottom:1rem}
@@ -107,23 +149,61 @@ nav a:hover{background:var(--bg-alt);color:var(--text)}
 .form-group input,.form-group textarea{width:100%;padding:.7rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:.9rem;font-family:inherit;background:var(--bg);color:var(--text);transition:border-color var(--transition);outline:0}
 .form-group input:focus,.form-group textarea:focus{border-color:var(--primary-light)}
 .form-group textarea{resize:vertical;min-height:100px}
-footer{border-top:1px solid var(--border);padding:2rem 0;text-align:center}
+footer{border-top:1px solid var(--border);padding:2.5rem 0;text-align:center;position:relative}
+footer::before{content:'';position:absolute;top:-1px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--accent-light),transparent)}
 footer p{font-size:.82rem;color:var(--text-muted)}
+footer .footer-heart{color:var(--coral);display:inline-block;animation:pulse 1.5s ease infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+/* ===== Animations ===== */
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .reveal-delay-1{transition-delay:.1s}
 .reveal-delay-2{transition-delay:.2s}
 .reveal-delay-3{transition-delay:.3s}
 .reveal-delay-4{transition-delay:.4s}
-@media(max-width:768px){section{padding:3.5rem 0}.hero{min-height:auto;padding:7rem 0 3rem}.hero-grid{grid-template-columns:1fr;text-align:center;gap:2rem}.hero-text .tagline{max-width:100%;margin:0 auto}.hero-actions{justify-content:center}.hero-avatar{margin:0 auto;width:140px;height:140px}.hero-avatar .initial{font-size:3rem}.hero-stats{justify-content:center;gap:1.5rem}.hero-stat-item .num{font-size:1.2rem}.about-grid{grid-template-columns:1fr;gap:2rem}.projects-grid{grid-template-columns:1fr}.skills-container{grid-template-columns:1fr;gap:2rem}.contact-content{grid-template-columns:1fr;gap:2rem}.contact-form{order:-1}nav ul{display:none;position:absolute;top:100%;left:1.5rem;right:1.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.5rem;flex-direction:column;gap:.25rem;box-shadow:var(--shadow-hover)}nav ul.open{display:flex}nav a{display:block;padding:.7rem 1rem}.nav-toggle{display:block}}
-@media(max-width:480px){.container{padding:0 1.2rem}.project-card{padding:1.5rem}.project-results{gap:.8rem}.result-item{min-width:60px}.result-item .result-num{font-size:1.1rem}.contact-item{padding:.8rem 1rem}.contact-form{padding:1.5rem}}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+section{padding:4rem 0}
+.hero{min-height:auto;padding:7rem 0 3rem}
+.hero-grid{grid-template-columns:1fr;text-align:center;gap:2rem}
+.hero-text .tagline{max-width:100%;margin:0 auto}
+.hero-actions{justify-content:center}
+.hero-avatar{margin:0 auto;width:140px;height:140px}
+.hero-avatar .initial{font-size:2.8rem}
+.hero-stats{justify-content:center;gap:.8rem}
+.hero-stat-item{padding:.5rem .8rem}
+.hero-stat-item .num{font-size:1.2rem}
+.hero-quote{margin-left:0;margin-right:0}
+.about-grid{grid-template-columns:1fr;gap:2rem}
+.projects-grid{grid-template-columns:1fr}
+.project-card.featured{grid-column:1}
+.skills-container{grid-template-columns:1fr;gap:2rem}
+.contact-content{grid-template-columns:1fr;gap:2rem}
+.contact-form{order:-1}
+nav ul{display:none;position:absolute;top:100%;left:1.5rem;right:1.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.5rem;flex-direction:column;gap:.25rem;box-shadow:var(--shadow-hover)}
+nav ul.open{display:flex}
+nav a{display:block;padding:.7rem 1rem}
+.nav-toggle{display:block}
+}
+@media(max-width:480px){
+.container{padding:0 1.2rem}
+.project-card{padding:1.5rem}
+.project-results{gap:.5rem}
+.result-item{min-width:50px;padding:.3rem .4rem}
+.result-item .result-num{font-size:1.1rem}
+.contact-item{padding:.8rem 1rem}
+.contact-form{padding:1.5rem}
+.hero-stats{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
 
 <header id="header">
 <div class="nav-inner">
-<div class="nav-logo"><span>H</span>an Ruo Nan</div>
+<div class="nav-logo"><span class="logo-icon">H</span>an Ruo Nan</div>
 <button class="nav-toggle" id="navToggle" aria-label="菜单">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
 <line x1="3" y1="7" x2="21" y2="7"/>
@@ -134,7 +214,7 @@ footer p{font-size:.82rem;color:var(--text-muted)}
 <nav>
 <ul id="navMenu">
 <li><a href="#about">关于</a></li>
-<li><a href="#projects">作品</a></li>
+<li><a href="#projects">项目</a></li>
 <li><a href="#skills">技能</a></li>
 <li><a href="#contact">联系</a></li>
 </ul>
@@ -143,26 +223,37 @@ footer p{font-size:.82rem;color:var(--text-muted)}
 </header>
 
 <section class="hero">
+<div class="bg-dots"></div>
+<div class="bg-circle"></div>
+<div class="bg-circle-2"></div>
 <div class="container hero-content">
 <div class="hero-grid">
 <div class="hero-text">
-<p class="greeting reveal">你好，我是</p>
+<p class="greeting reveal"><span class="wave">👋</span> 你好，我是</p>
 <h1 class="reveal reveal-delay-1">韩若楠</h1>
-<p class="subtitle reveal reveal-delay-2">SAE · 项目管理 · 小红书营销</p>
-<p class="tagline reveal reveal-delay-3">23岁 ENFJ，项目全能管家，对内统筹执行盯进度，对外对接客户需求，是团队与客户间的靠谱沟通枢纽。</p>
+<p class="subtitle reveal reveal-delay-2" style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+<span>SAE · 项目管理</span>
+<span style="display:inline-block;width:4px;height:4px;background:var(--text-muted);border-radius:50%"></span>
+<span>小红书营销</span>
+<span style="display:inline-block;width:4px;height:4px;background:var(--text-muted);border-radius:50%"></span>
+<span>ENFJ</span>
+</p>
+<p class="tagline reveal reveal-delay-3">项目全能管家，对内统筹执行盯进度，对外对接客户需求。<br>是团队与客户间的靠谱沟通枢纽，用靠谱的服务态度筑牢客户信任。</p>
 <div class="hero-actions reveal reveal-delay-4">
-<a href="#projects" class="btn btn-primary">查看作品</a>
-<a href="#contact" class="btn btn-outline">联系我</a>
+<a href="#projects" class="btn btn-primary">✨ 查看项目</a>
+<a href="#contact" class="btn btn-outline">📬 联系我</a>
 </div>
 <div class="hero-stats reveal reveal-delay-4" style="margin-top:2rem">
-<div class="hero-stat-item"><div class="num">3</div><div class="label">核心产品线</div></div>
-<div class="hero-stat-item"><div class="num">175W+</div><div class="label">项目总消耗</div></div>
+<div class="hero-stat-item"><div class="num">3</div><div class="label">核心产品</div></div>
+<div class="hero-stat-item"><div class="num">175W+</div><div class="label">项目消耗</div></div>
 <div class="hero-stat-item"><div class="num">100%</div><div class="label">KPI完成率</div></div>
+<div class="hero-stat-item"><div class="num">4+</div><div class="label">协作团队</div></div>
 </div>
-<div class="hero-quote reveal reveal-delay-4">"于无声处，听万物生长，想要被阳光晒透"</div>
+<div class="hero-quote reveal reveal-delay-4">于无声处，听万物生长，想要被阳光晒透</div>
 </div>
 <div class="hero-avatar reveal reveal-delay-2">
-<span class="initial">H R N</span>
+<div class="avatar-ring"></div>
+<span class="initial">🌸</span>
 <span class="status-dot"></span>
 </div>
 </div>
@@ -170,35 +261,40 @@ footer p{font-size:.82rem;color:var(--text-muted)}
 </section>
 
 <section id="about">
+<div class="float-deco float-deco-1"></div>
+<div class="float-deco float-deco-3"></div>
 <div class="container">
 <p class="section-label reveal">About</p>
-<h2 class="reveal">关于我</h2>
+<h2 class="reveal">关于土豆 🥔</h2>
 <div class="about-grid">
 <div class="about-text reveal">
-<p>我是韩若楠，可以叫我土豆！一名热爱营销的 SAE，就职于沃虎科技营销二部。</p>
+<p>我是韩若楠，也可以叫我 <strong>土豆</strong>！一名热爱营销的 SAE，就职于沃虎科技营销二部。</p>
 <p>入职三个月，我专注于海尔电热水器核心项目，通过精细化的项目管理与高效的跨部门协作，确保项目目标圆满达成。电热执行期间辅助研幂项目统筹管理，Q2结束后接手素人口碑项目，从日常沟通、方案优化到突发问题处理，均提供超越预期的专业解决方案。</p>
-<p>我相信好的项目管理者不仅是执行者，更是客户与团队之间的桥梁。喜欢在阳光下发呆反想的ENFJ，正以一往无前的态度，走完属于自己的旅途。</p>
+<p>我相信好的项目管理者不仅是执行者，更是客户与团队之间的桥梁。喜欢在阳光下发呆反思的 ENFJ，正以一往无前的态度，走完属于自己的旅途。</p>
+<p class="signature">— 一往无前，走完独属于自己的旅途</p>
 </div>
 <div class="about-info reveal reveal-delay-1">
-<div class="info-row"><span class="key">姓名</span><span class="value">韩若楠（土豆）</span></div>
-<div class="info-row"><span class="key">年龄</span><span class="value">23岁</span></div>
-<div class="info-row"><span class="key">岗位</span><span class="value">SAE · 营销二部</span></div>
-<div class="info-row"><span class="key">公司</span><span class="value">沃虎科技</span></div>
-<div class="info-row"><span class="key">人格</span><span class="value">ENFJ</span></div>
-<div class="info-row"><span class="key">爱好</span><span class="value">拼豆、逛公园、晒太阳</span></div>
-<div class="info-row"><span class="key">求职意向</span><span class="value highlight">项目管理 · SAE</span></div>
+<div class="info-row"><span class="key">🧑 姓名</span><span class="value">韩若楠 <span class="tag">土豆</span></span></div>
+<div class="info-row"><span class="key">🎂 年龄</span><span class="value">23岁</span></div>
+<div class="info-row"><span class="key">💼 岗位</span><span class="value">SAE · 营销二部</span></div>
+<div class="info-row"><span class="key">🏢 公司</span><span class="value">沃虎科技</span></div>
+<div class="info-row"><span class="key">🧠 人格</span><span class="value">ENFJ</span></div>
+<div class="info-row"><span class="key">☀️ 爱好</span><span class="value">拼豆 · 逛公园 · 晒太阳</span></div>
+<div class="info-row"><span class="key">🎯 意向</span><span class="value highlight">项目管理 · SAE</span></div>
 </div>
 </div>
 </div>
 </section>
 
 <section id="projects">
+<div class="float-deco float-deco-2" style="right:auto;left:-50px"></div>
 <div class="container">
 <p class="section-label reveal">Portfolio</p>
 <h2 class="reveal">核心项目</h2>
 <div class="projects-grid">
 
 <div class="project-card featured reveal">
+<div class="card-icon blue">⚡</div>
 <span class="tag">核心项目</span>
 <h3>海尔电热 · 小红书内容营销</h3>
 <p class="meta">沃虎科技 · 2026.04 — 至今</p>
@@ -206,14 +302,14 @@ footer p{font-size:.82rem;color:var(--text-muted)}
 <ul>
 <li>精细化项目管理：每日给到执行todo，高效协调多部门协作</li>
 <li>内容策略把控：发布内容1500篇，爆文率高达85%</li>
-<li>数据驱动决策：通过千瓜、聚光、蒲公英等工具进行竞品分析与行业洞察</li>
+<li>数据驱动决策：通过千瓜、聚光、蒲公英进行竞品分析与行业洞察</li>
 <li>阶段复盘优化：定期输出阶段性复盘报告，深度拆解数据并提炼优化建议</li>
 </ul>
 <div class="project-results">
 <div class="result-item"><div class="result-num">1500</div><div class="result-label">发布篇数</div></div>
 <div class="result-item"><div class="result-num">85%</div><div class="result-label">爆文率</div></div>
 <div class="result-item"><div class="result-num">2.0</div><div class="result-label">CPUV</div></div>
-<div class="result-item"><div class="result-num">100%</div><div class="result-label">KPI完成率</div></div>
+<div class="result-item"><div class="result-num">100%</div><div class="result-label">KPI完成</div></div>
 <div class="result-item"><div class="result-num">36.7W</div><div class="result-label">进店UV</div></div>
 </div>
 <div class="skills-used">
@@ -222,7 +318,8 @@ footer p{font-size:.82rem;color:var(--text-muted)}
 </div>
 
 <div class="project-card reveal reveal-delay-1">
-<span class="tag">核心项目</span>
+<div class="card-icon coral">💬</div>
+<span class="tag coral">核心项目</span>
 <h3>素人口碑 · 品牌声量打造</h3>
 <p class="meta">沃虎科技 · 2026.06 — 至今</p>
 <p>Q2结束后接手素人口碑项目，从日常沟通、方案优化到突发问题处理，提供超越预期的专业解决方案，筑牢客户信任。</p>
@@ -243,7 +340,8 @@ footer p{font-size:.82rem;color:var(--text-muted)}
 </div>
 
 <div class="project-card reveal reveal-delay-2">
-<span class="tag">协助项目</span>
+<div class="card-icon gold">🤝</div>
+<span class="tag gold">协助项目</span>
 <h3>研幂 · 项目统筹协助</h3>
 <p class="meta">沃虎科技 · 2026.04 — 2026.06</p>
 <p>海尔电热执行期间同时协助研幂项目的统筹管理，衔接内容制作与投放全流程，协调多方资源推进落地。</p>
@@ -253,9 +351,9 @@ footer p{font-size:.82rem;color:var(--text-muted)}
 <li>线下汇报阶段性复盘，与客户达成一致后续执行动作</li>
 </ul>
 <div class="project-results">
-<div class="result-item"><div class="result-num">100%</div><div class="result-label">KPI完成率</div></div>
-<div class="result-item"><div class="result-num">4+</div><div class="result-label">跨部门协作</div></div>
-<div class="result-item"><div class="result-num">采纳</div><div class="result-label">优化方案</div></div>
+<div class="result-item"><div class="result-num">100%</div><div class="result-label">KPI完成</div></div>
+<div class="result-item"><div class="result-num">4+</div><div class="result-label">协作部门</div></div>
+<div class="result-item"><div class="result-num">✅</div><div class="result-label">方案采纳</div></div>
 </div>
 <div class="skills-used">
 <span>项目协助</span><span>复盘报告</span><span>跨部门协作</span><span>客户汇报</span>
@@ -267,38 +365,39 @@ footer p{font-size:.82rem;color:var(--text-muted)}
 </section>
 
 <section id="skills">
+<div class="float-deco float-deco-4"></div>
 <div class="container">
 <p class="section-label reveal">Skills</p>
 <h2 class="reveal">专业技能</h2>
 <div class="skills-container">
 <div class="reveal">
 <div class="skill-group">
-<h3>核心能力</h3>
+<h3>📋 核心能力</h3>
 <div class="skill-tags">
-<span class="skill-tag">项目管理</span>
-<span class="skill-tag">客户对接</span>
-<span class="skill-tag">内容策略</span>
-<span class="skill-tag">数据分析</span>
-<span class="skill-tag">竞品洞察</span>
-<span class="skill-tag">复盘报告</span>
-<span class="skill-tag">跨部门协作</span>
-<span class="skill-tag">投放优化</span>
+<span class="skill-tag">📊 项目管理</span>
+<span class="skill-tag">🤝 客户对接</span>
+<span class="skill-tag">📝 内容策略</span>
+<span class="skill-tag">📈 数据分析</span>
+<span class="skill-tag">🔍 竞品洞察</span>
+<span class="skill-tag">📑 复盘报告</span>
+<span class="skill-tag">👥 跨部门协作</span>
+<span class="skill-tag">🎯 投放优化</span>
 </div>
 </div>
 <div class="skill-group" style="margin-top:2rem">
-<h3>工具掌握</h3>
+<h3>🛠️ 工具掌握</h3>
 <div class="skill-tags">
 <span class="skill-tag highlight">千瓜数据</span>
 <span class="skill-tag highlight">聚光平台</span>
 <span class="skill-tag highlight">蒲公英</span>
-<span class="skill-tag">Excel/透视表</span>
-<span class="skill-tag">PPT/Word</span>
+<span class="skill-tag">📊 Excel/透视表</span>
+<span class="skill-tag">📎 PPT/Word</span>
 </div>
 </div>
 </div>
 <div class="reveal reveal-delay-1">
 <div class="skill-group">
-<h3>掌握程度</h3>
+<h3>📊 掌握程度</h3>
 <div class="skill-bar-item">
 <div class="skill-bar-header"><span class="name">项目管理</span><span class="pct">90%</span></div>
 <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
@@ -308,12 +407,12 @@ footer p{font-size:.82rem;color:var(--text-muted)}
 <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
 </div>
 <div class="skill-bar-item">
-<div class="skill-bar-header"><span class="name">数据分析/复盘</span><span class="pct">80%</span></div>
-<div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
-</div>
-<div class="skill-bar-item">
 <div class="skill-bar-header"><span class="name">内容策略</span><span class="pct">85%</span></div>
 <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+</div>
+<div class="skill-bar-item">
+<div class="skill-bar-header"><span class="name">数据分析/复盘</span><span class="pct">80%</span></div>
+<div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
 </div>
 <div class="skill-bar-item">
 <div class="skill-bar-header"><span class="name">投放优化</span><span class="pct">75%</span></div>
@@ -328,35 +427,35 @@ footer p{font-size:.82rem;color:var(--text-muted)}
 <section id="contact">
 <div class="container">
 <p class="section-label reveal">Contact</p>
-<h2 class="reveal">联系我</h2>
+<h2 class="reveal">联系土豆 🥔</h2>
 <div class="contact-content">
 <div class="reveal">
 <div class="contact-text">
-<p>如果你有项目管理、小红书营销或品牌投放方面的合作机会，欢迎随时联系我，期待与你交流！</p>
+<p>如果你有项目管理、小红书营销或品牌投放方面的合作机会，<br>欢迎随时联系我，期待与你交流！</p>
 </div>
 <div class="contact-methods">
 <div class="contact-item">
-<div class="icon">📱</div>
+<div class="icon circle">💬</div>
 <div class="detail"><div class="label">微信</div><div class="value">土豆的微信号</div></div>
 </div>
 <div class="contact-item">
-<div class="icon">📧</div>
+<div class="icon circle">📧</div>
 <div class="detail"><div class="label">邮箱</div><div class="value">ruonan.han@example.com</div></div>
 </div>
 <div class="contact-item">
-<div class="icon">💼</div>
+<div class="icon circle">🏢</div>
 <div class="detail"><div class="label">公司</div><div class="value">沃虎科技 · 营销二部</div></div>
 </div>
 </div>
 </div>
 <div class="contact-form reveal reveal-delay-1">
-<h3>发送消息</h3>
-<p class="form-sub">留下你的信息，我会尽快回复</p>
+<h3>发送消息 ✉️</h3>
+<p class="form-sub">留下你的信息，我会尽快回复～</p>
 <form id="contactForm">
 <div class="form-group"><label for="name">姓名</label><input type="text" id="name" placeholder="你的名字" required></div>
 <div class="form-group"><label for="email">邮箱</label><input type="email" id="email" placeholder="your@email.com" required></div>
-<div class="form-group"><label for="message">留言</label><textarea id="message" placeholder="想对我说的话..." required></textarea></div>
-<button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">发送</button>
+<div class="form-group"><label for="message">留言</label><textarea id="message" placeholder="想对土豆说的话..." required></textarea></div>
+<button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">发送 💌</button>
 </form>
 <p id="formFeedback" style="margin-top:.8rem;font-size:.85rem;color:var(--primary);display:none"></p>
 </div>
@@ -366,7 +465,7 @@ footer p{font-size:.82rem;color:var(--text-muted)}
 
 <footer>
 <div class="container">
-<p>&copy; 2026 韩若楠 用心打造 ENFJ的呆萌生活</p>
+<p>© 2026 韩若楠 · 用 <span class="footer-heart">❤</span> 打造的呆萌生活 &nbsp;|&nbsp; ENFJ的碎碎念</p>
 </div>
 </footer>
 
@@ -393,7 +492,7 @@ if(form){
 form.addEventListener('submit', function(e){
 e.preventDefault();
 feedback.style.display = 'block';
-feedback.textContent = '感谢你的留言！我会尽快回复。';
+feedback.textContent = '✅ 感谢你的留言！土豆会尽快回复～';
 form.reset();
 setTimeout(function(){ feedback.style.display = 'none'; }, 4000);
 });
